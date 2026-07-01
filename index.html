@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>新人海报生成器</title>
+    <link rel="stylesheet" href="./styles.css?v=20260630-avatar-crop-no-white-box" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="panel-header">
+          <div>
+            <h1 id="form-title">新人海报生成器</h1>
+            <p>填写信息后自动生成 750×1333 海报</p>
+          </div>
+          <button class="secondary-btn" id="resetBtn" type="button">恢复示例</button>
+        </div>
+
+        <form class="poster-form" id="posterForm">
+          <div class="form-scroll">
+            <div class="field-grid two-cols">
+              <label class="field">
+                <span>姓名</span>
+                <input id="name" name="name" maxlength="20" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>昵称</span>
+                <input id="nickname" name="nickname" maxlength="20" autocomplete="off" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>部门/岗位</span>
+              <input id="department" name="department" maxlength="20" autocomplete="off" />
+            </label>
+
+            <div class="field-grid two-cols">
+              <label class="field">
+                <span>籍贯</span>
+                <input id="hometown" name="hometown" maxlength="12" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>学校</span>
+                <input id="school" name="school" maxlength="14" autocomplete="off" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>爱好</span>
+              <textarea id="hobbies" name="hobbies" maxlength="70" rows="3"></textarea>
+              <small>建议 70 字以内，过长会自动换行。</small>
+            </label>
+
+            <label class="field">
+              <span>简要描述</span>
+              <textarea id="description" name="description" maxlength="80" rows="3"></textarea>
+              <small>建议 80 字以内。</small>
+            </label>
+
+            <div class="upload-grid">
+              <label class="upload-card">
+                <span>上传头像</span>
+                <input id="avatarUpload" type="file" accept="image/png,image/jpeg,image/webp" />
+                <strong id="avatarFileName">使用默认头像</strong>
+              </label>
+              <label class="upload-card">
+                <span>上传背景图</span>
+                <input id="backgroundUpload" type="file" accept="image/png,image/jpeg,image/webp" />
+                <strong id="backgroundFileName">使用默认背景</strong>
+              </label>
+            </div>
+
+            <section class="background-presets" aria-labelledby="backgroundPresetsTitle">
+              <div class="preset-header">
+                <h2 id="backgroundPresetsTitle">背景预设</h2>
+                <span id="backgroundPresetStatus">当前：背景 1</span>
+              </div>
+              <div class="preset-grid" id="backgroundPresetGrid" aria-label="选择背景预设"></div>
+            </section>
+          </div>
+
+          <div class="form-actions">
+            <button class="primary-btn" id="downloadBtn" type="button">生成海报</button>
+            <p class="export-status" id="exportStatus" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel preview-panel" aria-labelledby="preview-title">
+        <div class="panel-header">
+          <div>
+            <h2 id="preview-title">实时预览</h2>
+            <p>右侧预览会随填写内容实时更新</p>
+          </div>
+        </div>
+
+        <div class="preview-scroll">
+          <div class="poster-stage">
+          <article class="poster" id="poster" aria-label="新人介绍海报预览">
+            <img class="poster-bg bg-color" id="posterBgColor" src="./assets/bg-1.png" alt="" />
+
+            <div class="brand-block">
+              <img src="./assets/ued-logo.png" alt="UED" />
+              <span>New colleagues</span>
+            </div>
+
+            <div class="avatar-wrap">
+              <img id="posterAvatar" src="./assets/default-avatar.png" alt="新人头像" />
+            </div>
+
+            <section class="info-card">
+              <div class="line-row name-row">
+                <div class="meta-pair name-pair">
+                  <span class="label">姓名：</span>
+                  <strong id="posterName"></strong>
+                </div>
+                <div class="meta-pair nickname-pair">
+                  <span class="label">昵称：</span>
+                  <strong id="posterNickname"></strong>
+                </div>
+              </div>
+
+              <div class="meta-pair department-pair">
+                <span class="label">部门：</span>
+                <span id="posterDepartment"></span>
+              </div>
+
+              <div class="line-row basic-row">
+                <div class="meta-pair">
+                  <span class="label">籍贯：</span>
+                  <span id="posterHometown"></span>
+                </div>
+                <div class="meta-pair">
+                  <span class="label">学校：</span>
+                  <span id="posterSchool"></span>
+                </div>
+              </div>
+
+              <div class="about-block hobbies-block">
+                <span class="section-label">你有什么爱好：</span>
+                <p id="posterHobbies"></p>
+              </div>
+
+              <div class="about-block description-block">
+                <span class="section-label">简单描述下自己吧：</span>
+                <p id="posterDescription"></p>
+              </div>
+            </section>
+          </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="crop-modal" id="avatarCropModal" role="dialog" aria-modal="true" aria-labelledby="avatarCropTitle" hidden>
+      <div class="crop-dialog">
+        <div class="crop-header">
+          <div>
+            <h2 id="avatarCropTitle">裁剪头像</h2>
+            <p id="avatarCropFileName">调整照片位置后确认上传</p>
+          </div>
+        </div>
+
+        <div class="crop-frame" id="avatarCropFrame" aria-label="头像裁剪区域">
+          <img id="avatarCropImage" src="" alt="待裁剪头像" draggable="false" />
+        </div>
+
+        <label class="crop-control">
+          <span>缩放</span>
+          <input id="avatarCropScale" type="range" min="1" max="3" step="0.01" value="1" />
+        </label>
+
+        <div class="crop-actions">
+          <button class="secondary-btn" id="avatarCropCancel" type="button">取消</button>
+          <button class="primary-btn" id="avatarCropConfirm" type="button">确认裁剪</button>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="exportCanvas" width="750" height="1333" hidden></canvas>
+    <script src="./app.js?v=20260701-file-protocol-warning"></script>
+  </body>
+</html>
