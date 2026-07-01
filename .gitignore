@@ -28,3 +28,6 @@ dist-ssr
 .playwright-cli/
 .playwright-mcp/
 output/
+
+# Local Netlify folder
+.netlify
